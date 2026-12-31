@@ -1,0 +1,21 @@
+on early-init
+    setprop vendor.usb.controller a800000.dwc3
+    setprop sys.usb.controller a800000.dwc3
+
+on post-fs-data
+    start zbootlog
+
+on boot
+    setprop vendor.usb.controller a800000.dwc3
+    setprop sys.usb.controller a800000.dwc3
+    setprop persist.sys.usb.config adb
+
+on property:sys.boot_completed=1
+    setprop persist.sys.usb.config adb
+
+service zbootlog /system/bin/logcat -b all -f /cache/boot_all.txt
+    class core
+    user root
+    group root system log
+    disabled
+    oneshot

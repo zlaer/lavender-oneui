@@ -1,0 +1,31 @@
+# Binary images & build artifacts (published in GitHub Releases)
+*.img
+*.img.zst
+*.img.zst.*
+*.zip
+*.bin
+*.jar
+*.so
+*.apk
+*.dex
+*.odex
+*.vdex
+*.art
+audio_service_64
+
+# Logs & temporary files
+logs*/
+work*/
+boot-work/
+crdroid-extract/
+mnt_qssi/
+recovery/
+v64/
+vendor-selinux/
+*.log
+*.txt
+!SHA256SUMS.txt
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
