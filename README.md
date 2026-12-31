@@ -94,21 +94,17 @@
 
 > **Внимание:** прошивка экспериментальная. **НИКОГДА** не стирайте `persist`, `modemst1`, `modemst2`, `fsg`, `fsc`, `aboot`/`abl`/`xbl` и GPT. Сделайте бэкап важных разделов заранее.
 
-### 1. Скачайте и соберите образы
+### 1. Скачайте и распакуйте образы
 Скачайте все файлы из последнего релиза в одну папку, проверьте хэши из `SHA256SUMS.txt` и распакуйте `zstd`:
 - **Linux / WSL:**
   ```bash
-  cat system-lavender-oneui7.img.zst.part* > system-lavender-oneui7.img.zst
-  sha256sum -c SHA256SUMS.txt --ignore-missing
+  sha256sum -c SHA256SUMS.txt
   zstd -d boot-lavender-oneui7.img.zst
   zstd -d vendor-lavender-oneui7.img.zst
   zstd -d system-lavender-oneui7.img.zst
   ```
-- **Windows (`cmd`):**
-  ```bat
-  copy /b system-lavender-oneui7.img.zst.part00+system-lavender-oneui7.img.zst.part01 system-lavender-oneui7.img.zst
-  ```
-  *(затем распакуйте `.zst` через 7-Zip / WinRAR / `zstd -d`)*
+- **Windows:**
+  Распакуйте `boot-lavender-oneui7.img.zst`, `vendor-lavender-oneui7.img.zst` и `system-lavender-oneui7.img.zst` через 7-Zip / WinRAR / `zstd -d`.
 
 ### 2. Подготовка разделов в OrangeFox R12.0 (kernel 4.19)
 Загрузитесь в **OrangeFox R12.0 (4.19)**, предварительно прошив базу `crDroidAndroid-15.0-20250814-lavender-v11.7.zip` (чтобы создать таблицу динамических разделов и актуальную разметку `super`/`odm`).
